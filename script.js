@@ -5,9 +5,17 @@ function delay(ms) {
 
 const inputMessage = document.getElementById("inputUser");
 const btnSendMessage = document.getElementById("btn-sendMessage");
-const responseContainer = document.getElementById("responseBack");
 const loaderIndicator = document.getElementById("loader");
 
+const containerResponse = document.getElementById("containerResponse");
+
+function showResponse(message){
+    const p = document.createElement("p");
+    p.id = "responseBack";
+    p.textContent = message;
+
+    containerResponse.appendChild(p);
+}
 
 
 
@@ -21,9 +29,7 @@ btnSendMessage.addEventListener("click", async () => {
         await delay(1000); // Simula un retraso de 1 segundo
 
         if (response.response.ok) {
-
-            responseContainer.textContent = response.data.prediction;
-
+            showResponse(response.data.prediction);
         }
     } catch (error) {
         console.error("Error al enviar mensaje al backend:", error);

@@ -1,7 +1,86 @@
-h2 {
-    color: red;
-    font-size: 12px;
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
 }
+
+#container {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+h2 {
+    color: #333;
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+h6 {
+    color: #777;
+    margin-bottom: 15px;
+}
+
+/* INPUT */
+input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    margin-bottom: 10px;
+}
+
+input:focus {
+    border-color: #3498db;
+    box-shadow: 0 0 5px rgba(52, 152, 219, 0.5);
+}
+
+/* BOTÓN */
+button {
+    width: 100%;
+    padding: 12px;
+    background: #3498db;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background: #2980b9;
+    transform: scale(1.02);
+}
+
+#responseBack {
+    border: 4px outset #3498db;
+    max-width: 400px;
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    font-size: 14px;
+    color: #333;
+    font-weight: bold;
+}
+
+#responseBack:hover{
+    
+    box-shadow: 0 5px 15px rgba(41, 128, 185, 0.3);
+    transform: scale(1.02);
+}
+
 
 .loader {
     border: 6px solid #f3f3f3;
@@ -11,7 +90,6 @@ h2 {
     height: 40px;
     animation: girar 1s linear infinite;
     display: none;
-    /* oculto al inicio */
     margin: 20px auto;
 }
 
