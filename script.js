@@ -39,3 +39,10 @@ btnSendMessage.addEventListener("click", async () => {
 
     }
 });
+
+inputMessage.addEventListener("keydown", async (e) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        btnSendMessage.click(); // reutiliza tu lógica actual del botón
+    }
+});
