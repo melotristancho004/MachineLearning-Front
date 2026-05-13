@@ -1,5 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<!--
+    Frontend simple para interactuar con la API de predicción.
+    - Abrir `index.html` en el navegador (o servir con `python -m http.server`).
+    - El frontend envía el texto al endpoint `/model/message` del backend.
+-->
+<html lang="es">
 
 <head>
     <meta charset="UTF-8">
@@ -9,16 +14,23 @@
 </head>
 
 <body>
+    <!-- Indicador de carga (se muestra mientras se espera la respuesta) -->
     <div id="loader" class="loader"></div>
+
+    <!-- Contenedor principal: entrada del usuario y botón -->
     <div id="container">
-        <h2>Descubre que piensa la IA de tu mensaje</h2>
+        <h2>Descubre qué piensa la IA de tu mensaje</h2>
         <h6>Ingresa tu mensaje y descubre qué piensa la IA</h6>
+        <!-- Campo de texto donde el usuario escribe su mensaje -->
         <textarea id="inputUser" placeholder="Ingresa tu mensaje..." rows="4"></textarea>
-        <button id="btn-sendMessage">¿Qué piensa la ia?</button>
+        <!-- Botón que envía el mensaje al backend -->
+        <button id="btn-sendMessage">¿Qué piensa la IA?</button>
     </div>
 
-    <div id="containerResponse"></div>   
+    <!-- Contenedor donde se mostrará la respuesta devuelta por el backend -->
+    <div id="containerResponse"></div>
 
+    <!-- Script principal (module) que maneja eventos y llamadas a la API -->
     <script type="module" src="script.js"></script>
 </body>
 

@@ -6,20 +6,26 @@
  */
 
 export async function sendMessageBack(endpoint = "", mensajeUsuario = "") {
+    // Construir la URL completa del backend.
+    // Cambiar la base si el backend no está en localhost o se despliega en otro host.
     try {
-        const url = `${"http://127.0.0.1:8000"}${endpoint}`; // url del backend
+        const url = `${"http://127.0.0.1:8000"}${endpoint}`; // URL del backend
 
+        // Enviar petición POST con JSON: { message: "..." }
         const response = await fetch(url, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ message: mensajeUsuario })
         });
+
+        // Parsear respuesta JSON esperada: { message: ..., prediction: ... }
         const data = await response.json();
 
         return { response, data };
 
     } catch (error) {
+        // Loguear y relanzar para que el llamador pueda mostrar errores al usuario
         console.error("Error en sendMessageBack:", error);
-        throw error; // Re-lanzar el error para que pueda ser manejado por el llamador
+        throw error;
     }
 }

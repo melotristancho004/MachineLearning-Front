@@ -1,7 +1,9 @@
+/* Estilos globales: caja, tipografía y layout básico */
 * {
     box-sizing: border-box;
 }
 
+/* Estilos del body: centrado y fondo neutro */
 body {
     font-family: Arial, sans-serif;
     background: #f4f6f8;
@@ -14,6 +16,7 @@ body {
     padding: 16px;
 }
 
+/* Tarjeta principal que contiene el formulario */
 #container {
     width: min(520px, 100%);
     background: #fff;
@@ -34,7 +37,7 @@ h6 {
     margin-bottom: 15px;
 }
 
-/* Campo multilinea */
+/* Campo multilinea: área donde el usuario escribe su mensaje */
 #inputUser {
     width: 100%;
     min-height: 110px;
@@ -55,7 +58,7 @@ h6 {
     box-shadow: 0 0 5px rgba(52, 152, 219, 0.45);
 }
 
-/* Botón */
+/* Botón: estilos y efectos al pasar el ratón */
 button {
     width: 100%;
     padding: 12px;
@@ -73,6 +76,7 @@ button:hover {
     transform: scale(1.01);
 }
 
+/* Contenedor para mostrar la respuesta del backend */
 #containerResponse {
     width: min(520px, 100%);
     margin-top: 14px;
@@ -90,6 +94,7 @@ button:hover {
     font-weight: bold;
 }
 
+/* Indicador de carga circular */
 .loader {
     border: 6px solid #f3f3f3;
     border-top: 6px solid #3498db;
