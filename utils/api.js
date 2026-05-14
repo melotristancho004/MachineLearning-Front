@@ -24,8 +24,8 @@ export async function sendMessageBack(endpoint = "", mensajeUsuario = "") {
         return { response, data };
 
     } catch (error) {
-        // Loguear y relanzar para que el llamador pueda mostrar errores al usuario
+        // Relanzar con un mensaje más claro para el frontend.
         console.error("Error en sendMessageBack:", error);
-        throw error;
+        throw new Error("No se pudo conectar con el backend. Verifica que esté ejecutándose en http://127.0.0.1:8000.");
     }
 }
