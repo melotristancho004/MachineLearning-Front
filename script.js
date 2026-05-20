@@ -24,7 +24,7 @@ const EMOTION_META = {
     triste: { label: 'Triste', emoji: '😢' }
 };
 
-function showResponse(content){
+function showResponse(content) {
     containerResponse.innerHTML = "";
 
     const card = document.createElement("div");
@@ -32,7 +32,7 @@ function showResponse(content){
     card.className = "response-card";
 
     // Si se pasa un string simple (error u otro mensaje), renderizarlo como texto resaltado
-    if (typeof content === "string"){
+    if (typeof content === "string") {
         card.innerHTML = `<div class="response-error"><strong>Mensaje:</strong> ${content}</div>`;
         containerResponse.appendChild(card);
         return;
@@ -91,7 +91,7 @@ function showResponse(content){
     details.appendChild(aux);
 
     // Lista de probabilidades con barras (cada barra inicia en 0 y guarda target)
-    if (data.probabilities && typeof data.probabilities === 'object'){
+    if (data.probabilities && typeof data.probabilities === 'object') {
         const listWrap = document.createElement('div');
         listWrap.className = 'probabilities';
 
@@ -156,13 +156,13 @@ function showResponse(content){
         // animar barras: si se expande, llenar; si se colapsa, vaciar
         setBarWidths(!isCollapsed);
     };
-    
+
     // Listener en el card para permitir click en cualquier área
     card.addEventListener('click', (e) => {
         // Permitir click en cualquier parte del card
         toggleCollapse();
     });
-    
+
     // Soporte para teclado en el titleRow
     titleRow.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleCollapse(); }
@@ -197,9 +197,9 @@ btnSendMessage.addEventListener("click", async () => {
 
         // Si la respuesta HTTP es correcta, mostrar la predicción
         if (response.response.ok) {
-                const data = response.data;
-                // Pasamos el objeto de datos completo a la nueva función de renderizado
-                showResponse(data);
+            const data = response.data;
+            // Pasamos el objeto de datos completo a la nueva función de renderizado
+            showResponse(data);
         }
     } catch (error) {
         console.error("Error al enviar mensaje al backend:", error);
