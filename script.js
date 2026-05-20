@@ -10,6 +10,9 @@ const inputMessage = document.getElementById("inputUser");
 const btnSendMessage = document.getElementById("btn-sendMessage");
 const loaderIndicator = document.getElementById("loader");
 const containerResponse = document.getElementById("containerResponse");
+// Atributos de accesibilidad para la región de respuesta
+containerResponse.setAttribute('role', 'region');
+containerResponse.setAttribute('aria-live', 'polite');
 
 
 // Función que renderiza la respuesta del backend en la interfaz
@@ -169,6 +172,9 @@ function showResponse(content){
     card.classList.add('appear');
     containerResponse.appendChild(card);
 
+    // Enfocar el título para mejorar accesibilidad/lectura por teclado
+    try { titleRow.focus(); } catch (e) { /* no crítico */ }
+
     // Si la tarjeta no está colapsada (por si se cambia el comportamiento), aseguramos las barras
     // (aquí iniciamos con collapsed => barras en 0 hasta que el usuario expanda)
 }
@@ -179,6 +185,7 @@ btnSendMessage.addEventListener("click", async () => {
     try {
         // Mostrar indicador de carga mientras esperamos la respuesta
         loaderIndicator.style.display = "block";
+        loaderIndicator.setAttribute('aria-hidden', 'false');
         containerResponse.innerHTML = "";
         const mensajeUsuario = inputMessage.value;
 
@@ -200,6 +207,7 @@ btnSendMessage.addEventListener("click", async () => {
     } finally {
         // Ocultar indicador de carga pase lo que pase
         loaderIndicator.style.display = "none";
+        loaderIndicator.setAttribute('aria-hidden', 'true');
     }
 });
 
@@ -210,3 +218,12 @@ inputMessage.addEventListener("keydown", async (e) => {
         btnSendMessage.click(); // reutiliza la lógica del botón
     }
 });
+
+// Habilitar/deshabilitar botón según el contenido del textarea
+function updateButtonState() {
+    const hasText = inputMessage.value && inputMessage.value.trim().length > 0;
+    btnSendMessage.disabled = !hasText;
+}
+inputMessage.addEventListener('input', updateButtonState);
+// Inicializar estado del botón
+updateButtonState();
