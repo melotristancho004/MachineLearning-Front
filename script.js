@@ -44,7 +44,9 @@ btnSendMessage.addEventListener("click", async () => {
             // Mostrar predicción principal y todos los porcentajes
             const resultadoHTML = `
                 <strong>Emoción dominante:</strong> ${data.prediction}<br>
-                <strong>Confianza:</strong> ${data.probabilities[data.prediction].toFixed(2)}%<br><br>
+                <strong>Confianza:</strong> ${(data.confidence ?? data.probabilities[data.prediction]).toFixed(2)}%<br>
+                <strong>Predicción segura:</strong> ${data.safe ? "Sí" : "No"}<br>
+                <strong>Umbral:</strong> ${(data.threshold ?? 55).toFixed(2)}%<br><br>
                 <strong>Todos los porcentajes:</strong><br>
                 ${Object.entries(data.probabilities)
                     .map(([emotion, prob]) => 
