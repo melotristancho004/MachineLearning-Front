@@ -58,6 +58,7 @@ function showResponse(content) {
             <div class="label">Certeza</div>
             <div class="confidence-value">${confidence.toFixed(2)}%</div>
         </div>
+        <div class="chevron" aria-hidden="true">▾</div>
     `;
     card.appendChild(titleRow);
 
@@ -138,6 +139,7 @@ function showResponse(content) {
     card.classList.add('collapsed');
     card.style.cursor = 'pointer';
     titleRow.setAttribute('aria-expanded', 'false');
+    titleRow.setAttribute('title', 'Expandir detalles');
 
     // Función para animar las barras según el estado (expandir = true)
     const setBarWidths = (expand) => {
@@ -153,6 +155,8 @@ function showResponse(content) {
         const isCollapsed = card.classList.toggle('collapsed');
         // si ahora está colapsada, aria-expanded = false
         titleRow.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
+        // actualizar título para soporte nativo del tooltip
+        titleRow.setAttribute('title', isCollapsed ? 'Expandir detalles' : 'Contraer detalles');
         // animar barras: si se expande, llenar; si se colapsa, vaciar
         setBarWidths(!isCollapsed);
     };
